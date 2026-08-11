@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citomegalovírus — Resumo e Simulado | Imuno-Parasitologia UniSM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f2f5;
+  --card:#fffafc;
+  --ink:#2b1830;
+  --violet:#6a3d90;
+  --violet-soft:#e8dcf0;
+  --eosin:#c93a68;
+  --eosin-soft:#f7dfe7;
+  --halo:#efd9e5;
+  --muted:#7d6c83;
+  --line:#e3d5de;
+  --ok:#2c7a5c;
+  --ok-soft:#dcefe6;
+  --no:#b8362c;
+  --no-soft:#f8dedb;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* ---------- cabeçalho ---------- */
+header.hero{
+  background:
+    radial-gradient(circle at 88% 18%, var(--halo) 0%, transparent 42%),
+    radial-gradient(circle at 8% 92%, var(--violet-soft) 0%, transparent 38%),
+    var(--card);
+  border-bottom:1px solid var(--line);
+  padding:38px 0 30px;
+}
+.hero-grid{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--eosin);margin:0 0 8px;font-weight:500;
+}
+h1{
+  font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(2.3rem,7vw,3.5rem);
+  line-height:1;margin:0 0 10px;letter-spacing:-.02em;
+}
+h1 em{font-style:italic;color:var(--violet)}
+.hero p{margin:0;color:var(--muted);max-width:46ch;font-size:15.5px}
+
+/* olho de coruja — elemento-assinatura */
+.owl{flex:0 0 96px;width:96px;height:96px}
+.owl .cyto{fill:var(--eosin-soft);stroke:var(--eosin);stroke-width:2}
+.owl .nucleus{fill:var(--card);stroke:var(--violet);stroke-width:2.5}
+.owl .inclusion{fill:var(--violet)}
+@media (prefers-reduced-motion:no-preference){
+  .owl .inclusion{transform-origin:center;animation:pulse 4.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+}
+
+/* ---------- navegação ---------- */
+nav.tabs{
+  position:sticky;top:0;z-index:20;background:rgba(247,242,245,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.tabs-inner{display:flex;gap:4px;max-width:860px;margin:0 auto;padding:0 20px}
+.tab{
+  appearance:none;border:0;background:none;cursor:pointer;padding:14px 14px 11px;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border-bottom:3px solid transparent;font-weight:500;
+}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--eosin)}
+.tab:focus-visible{outline:2px solid var(--violet);outline-offset:-4px}
+
+main{padding:34px 0 70px}
+section[hidden]{display:none}
+
+/* ---------- resumo ---------- */
+.block{margin:0 0 40px}
+.block-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.block-head h2{
+  font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.6rem;margin:0;letter-spacing:-.01em;
+}
+.tagline{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:auto;white-space:nowrap}
+h3{font-family:"Public Sans",sans-serif;font-size:1rem;font-weight:700;margin:22px 0 6px;letter-spacing:.01em}
+p{margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:0;list-style:none}
+ul li{position:relative;padding-left:24px;margin-bottom:7px}
+ul li::before{
+  content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;
+  border:2px solid var(--violet);background:radial-gradient(circle,var(--violet) 0 32%,transparent 33%);
+}
+strong{font-weight:700;color:var(--ink)}
+.hl{background:linear-gradient(transparent 62%, var(--halo) 62%);padding:0 1px}
+code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--violet-soft);padding:1px 5px;border-radius:4px}
+
+table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:14.6px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th{
+  text-align:left;background:var(--violet-soft);font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:9px 11px;color:var(--ink);
+}
+td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top}
+tr td:first-child{font-weight:600;white-space:nowrap}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.callout{
+  border-left:4px solid var(--eosin);background:var(--eosin-soft);
+  padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px;
+}
+.callout .lbl{
+  display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--eosin);margin-bottom:4px;font-weight:600;
+}
+.callout.trap{border-left-color:var(--violet);background:var(--violet-soft)}
+.callout.trap .lbl{color:var(--violet)}
+.callout p:last-child{margin-bottom:0}
+
+/* ---------- simulado ---------- */
+.setup{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.setup h2{font-family:"Newsreader",serif;font-size:1.5rem;margin:0 0 6px;font-weight:600}
+.setup p.sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+.modes{display:grid;gap:10px;margin-bottom:18px}
+.mode{
+  display:flex;gap:12px;align-items:center;padding:13px 15px;border:1.5px solid var(--line);
+  background:var(--paper);border-radius:10px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;
+}
+.mode:hover{border-color:var(--violet)}
+.mode[aria-pressed="true"]{border-color:var(--eosin);background:var(--eosin-soft)}
+.mode .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--eosin);font-weight:600;flex:0 0 auto}
+.mode .t{font-weight:600;display:block;font-size:15px}
+.mode .d{color:var(--muted);font-size:13.5px;display:block}
+.check{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--muted);margin-bottom:18px;cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--eosin)}
+
+button.primary{
+  appearance:none;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;
+  padding:13px 26px;border-radius:999px;cursor:pointer;font-size:15px;
+}
+button.primary:hover{background:var(--violet)}
+button.ghost{
+  appearance:none;background:none;border:1.5px solid var(--line);color:var(--ink);font:inherit;
+  padding:11px 22px;border-radius:999px;cursor:pointer;font-size:14.5px;font-weight:600;
+}
+button.ghost:hover{border-color:var(--violet);color:var(--violet)}
+button:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.counter{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.cells{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.cell{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line);background:var(--card)}
+.cell.ok{border-color:var(--ok);background:radial-gradient(circle,var(--ok) 0 40%,var(--ok-soft) 41%)}
+.cell.no{border-color:var(--no);background:radial-gradient(circle,var(--no) 0 40%,var(--no-soft) 41%)}
+.cell.now{border-color:var(--eosin);box-shadow:0 0 0 3px var(--eosin-soft)}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.qsrc{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.qsrc b{color:var(--eosin);font-weight:600}
+.qtext{font-family:"Newsreader",serif;font-size:1.24rem;line-height:1.42;margin:0 0 18px}
+.opts{display:grid;gap:9px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;
+  background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;
+}
+.opt:hover:not(:disabled){border-color:var(--violet)}
+.opt:disabled{cursor:default}
+.opt .k{
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--muted);flex:0 0 auto;
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;
+  font-size:11.5px;background:var(--card);
+}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .k{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.opt.wrong .k{border-color:var(--no);color:var(--no)}
+.exp{
+  margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--violet-soft);
+  border-left:4px solid var(--violet);font-size:15px;
+}
+.exp .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);font-weight:600;display:block;margin-bottom:4px}
+.exp p{margin:0}
+.qfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+/* resultado */
+.score{text-align:center;padding:14px 0 4px}
+.score .big{font-family:"Newsreader",serif;font-size:4rem;line-height:1;font-weight:600;color:var(--violet)}
+.score .lbl{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.score .verdict{font-size:15.5px;margin-top:10px;color:var(--ink)}
+.review{margin-top:24px}
+.review h3{font-family:"Newsreader",serif;font-size:1.2rem;font-weight:600;margin-bottom:10px}
+.rev-item{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:0 10px 10px 0;padding:13px 15px;margin-bottom:10px;background:var(--card);font-size:15px}
+.rev-item .q{font-weight:600;margin-bottom:6px}
+.rev-item .a{color:var(--ok);font-size:14.5px}
+.rev-item .m{color:var(--no);font-size:14.5px;text-decoration:line-through;text-decoration-color:var(--no)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13px}
+footer p{margin:0 0 4px}
+
+@media(max-width:620px){
+  body{font-size:16px}
+  .owl{flex-basis:64px;width:64px;height:64px}
+  .qtext{font-size:1.1rem}
+  .tabs-inner{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <svg class="owl" viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse class="cyto" cx="50" cy="50" rx="44" ry="38"/>
+      <circle class="nucleus" cx="50" cy="50" r="24"/>
+      <circle class="inclusion" cx="50" cy="50" r="12"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Imuno-Parasitologia · UniSM · Teste 2</p>
+      <h1>Citomegalovírus <em>(HHV-5)</em></h1>
+      <p>Resumo dirigido ao que a prova cobra + 35 questões comentadas: as 10 do Teste 2 anterior e 25 inéditas no mesmo padrão.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" id="tab-resumo" aria-controls="panel-resumo" aria-selected="true">Resumo</button>
+    <button class="tab" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false">Simulado</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ================= RESUMO ================= -->
+<section id="panel-resumo" role="tabpanel" aria-labelledby="tab-resumo">
+
+  <div class="callout">
+    <span class="lbl">Onde a prova bate</span>
+    <p>Das 10 questões do teste anterior: <strong>4 de diagnóstico laboratorial</strong> (inclusão citomegálica, ELISA/IgG na congênita, isolamento congênita × perinatal, demonstração do vírus no local afetado), <strong>2 de evasão imune</strong>, <strong>2 de patogênese/replicação</strong> e <strong>2 de transmissão</strong>. Zero de tratamento — o professor avisa no material que a disciplina não cobra clínica nem terapêutica.</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="block">
+    <div class="block-head"><h2>O agente</h2><span class="tagline">Estrutura e identidade</span></div>
+    <ul>
+      <li><strong>HHV-5</strong>, família <em>Herpesviridae</em>, subfamília <strong>β-herpesvirinae</strong>.</li>
+      <li><strong>DNA fita dupla</strong>, linear, não segmentado (~240.000 pb, ~165 genes). <span class="hl">Maior conteúdo genético entre os herpesvírus humanos.</span></li>
+      <li>Quatro componentes do vírion: <strong>core → capsídeo (icosaédrico) → tegumento (camada amorfa de proteínas) → envelope</strong> bilipídico com glicoproteínas (gB, gH, gL, gM, gN).</li>
+      <li>Envelope derivado do <strong>ERGIC</strong> (compartimento intermediário RE-Golgi) ou de vesículas endossomais.</li>
+      <li>Por ser envelopado, é <strong>facilmente inativado</strong> por fatores físico-químicos (detergentes, sabão, álcool). Vida média a 37 °C: <code>45 min</code>.</li>
+      <li><strong>Um único tipo</strong> viral, com variações genômicas (gB1–gB4) insuficientes para gerar sorotipos.</li>
+      <li>Reservatório único: <strong>o próprio ser humano</strong>.</li>
+      <li><strong>pp65</strong> = fosfoproteína de 65 kD do <em>tegumento</em>; é o alvo da antigenemia.</li>
+    </ul>
+    <div class="callout trap">
+      <span class="lbl">Pegadinha</span>
+      <p>"Não tem sorotipos" ≠ "não tem cepas". Existem <strong>cepas distintas</strong> (variantes de gB), e é justamente por isso que <strong>reinfecção por outra cepa</strong> é possível — inclusive em gestante soropositiva.</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="block">
+    <div class="block-head"><h2>Ciclo replicativo</h2><span class="tagline">Onde e em quanto tempo</span></div>
+    <p>Sequência: adsorção das glicoproteínas a receptores → fusão do envelope com a membrana citoplasmática → nucleocapsídeo se associa ao citoesqueleto → interage com os poros nucleares → <strong>libera o genoma dentro do núcleo</strong>.</p>
+    <p>A <strong>biossíntese (replicação do DNA e montagem do capsídeo) acontece no NÚCLEO</strong>. Só depois o nucleocapsídeo brota pela membrana nuclear interna (envelope transitório), funde com a membrana nuclear externa, cai no citoplasma, ganha o <strong>envelope definitivo nas vesículas (ERGIC)</strong> e sai por <strong>exocitose</strong>.</p>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Fase</th><th>Duração</th><th>O que é produzido</th></tr>
+      <tr><td>1ª</td><td>4 h</td><td>Proteínas regulatórias</td></tr>
+      <tr><td>2ª</td><td>8 h</td><td>DNA polimerase viral</td></tr>
+      <tr><td>3ª</td><td>12 h</td><td>Proteínas estruturais + montagem dos vírions</td></tr>
+    </table>
+    </div>
+    <ul>
+      <li>Ciclo total ≈ <strong>24 h</strong>; replicação do DNA viral começa entre <strong>12–24 h</strong> após a infecção.</li>
+      <li>Replicação <strong>inteiramente intracelular</strong> + disseminação <strong>célula a célula</strong> ⇒ os <span class="hl">anticorpos neutralizantes não conseguem agir</span>. Poucos vírus ficam livres; a propagação pode levar semanas.</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="block">
+    <div class="block-head"><h2>Patogênese e latência</h2><span class="tagline">Coração da matéria</span></div>
+    <p>Porta de entrada → replicação no <strong>epitélio</strong> → infecção de <strong>leucócitos do sangue periférico</strong> (o <strong>monócito</strong> é a principal célula de disseminação) → disseminação para diversos tecidos. Isso ocorre <span class="hl">independentemente do status imunológico do hospedeiro ou da presença de doenças</span> — frase literal do material e resposta de questão.</p>
+    <h3>Latência</h3>
+    <ul>
+      <li>Definida por <strong>ausência ou baixíssimo nível de replicação detectável</strong>, com manutenção do genoma viral.</li>
+      <li>Sítios: <strong>células CD14+</strong> do sangue periférico (monócitos/macrófagos) e <strong>células CD34+</strong> da medula óssea (progenitoras hematopoéticas); também fibroblastos, tecido nervoso e endotélio. Resumindo: <strong>linhagem mielóide</strong>.</li>
+      <li>Reativação: gestação, imunossupressores, AIDS, transplante, estresse — qualquer alteração do sistema imune. Envolvimento sugerido de <strong>TNF-α</strong>.</li>
+      <li>É o <strong>único herpesvírus com passagem natural transplacentária</strong>.</li>
+    </ul>
+    <h3>Escape imune (o vírus faz tudo isso)</h3>
+    <ul>
+      <li>Interfere na ativação de <strong>células NK</strong>;</li>
+      <li>Regula negativamente <strong>MHC I e II</strong> / impede a apresentação de antígeno ⇒ compromete TCD4+ e TCD8+;</li>
+      <li>Reduz vias de produção de <strong>IFN</strong>; causa imunossupressão;</li>
+      <li><strong>Mimetiza proteínas celulares</strong>; <strong>inibe apoptose</strong>;</li>
+      <li>Expressa proteína que funciona como <strong>receptor para a fração Fc das imunoglobulinas</strong>;</li>
+      <li>Replica em <strong>tecidos de vigilância imune fraca</strong> (glândula salivar, rim) e <strong>restringe o número de genes expressos</strong> na latência.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Caiu e volta a cair</span>
+      <p><strong>Fração Fc</strong>, não Fab, não cadeia leve. O receptor de Fc sequestra a imunoglobulina pela "cauda", neutralizando a função efetora do anticorpo.</p>
+    </div>
+    <h3>Persistência no imunocompetente</h3>
+    <p>Mesmo com resposta imune íntegra, há propagação nas células epiteliais de <strong>glândulas salivares e rins</strong>, com <strong>excreção esporádica por meses (adultos) ou anos (crianças)</strong>. É isso que faz criança em creche ser fonte de infecção.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="block">
+    <div class="block-head"><h2>Transmissão</h2><span class="tagline">Quatro cenários</span></div>
+    <p>Fluidos biológicos: <strong>saliva, urina, sangue, sêmen, secreção vaginal/cervical, leite materno</strong>; mais transfusão e transplante. Incubação: <strong>4 a 12 semanas</strong>.</p>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Forma</th><th>Como acontece</th><th>Números para decorar</th></tr>
+      <tr><td>Congênita</td><td>Leucócitos infectados atravessam a placenta (via cordão) e se instalam no epitélio tubular renal</td><td>Até <strong>2,6%</strong> dos nascimentos; primária materna → feto em <strong>40–50%</strong>; reativação/reinfecção → <strong>~1%</strong></td></tr>
+      <tr><td>Perinatal</td><td>Peri-parto até 3 semanas pós-natais: secreção cervical, transfusão materno-fetal, aspiração de líquido amniótico, leite materno</td><td>Definição laboratorial: sem virúria ao nascer + detecção <strong>após a 4ª semana</strong></td></tr>
+      <tr><td>Adquirida</td><td>Horizontal: infância = urina/saliva de outras crianças (creche); adulto = também sexual (sêmen, cérvix)</td><td><strong>1–2%</strong> das mulheres em exame de rotina carregam o vírus no cérvix</td></tr>
+      <tr><td>Iatrogênica</td><td>Transfusão e transplante — possível porque o vírus fica latente em leucócitos</td><td>Transfusão: <strong>5–12% por unidade</strong>; prevenção = doador soronegativo / leucorredução</td></tr>
+    </table>
+    </div>
+    <h3>Gestação — o que o material enfatiza</h3>
+    <ul>
+      <li>A <strong>maior fonte de infecção para a gestante é o contato com urina e saliva de crianças pequenas</strong> que estão excretando o vírus (principalmente os próprios filhos). Daí a ênfase em <strong>lavar as mãos</strong>.</li>
+      <li>Anticorpos maternos <strong>não impedem</strong> a transmissão — apenas reduzem transmissão e sequelas.</li>
+      <li>Infecção <strong>mais tardia na gestação → maior risco de infectar o feto</strong>; infecção <strong>mais precoce → maior risco de doença grave</strong>. 1º trimestre: <strong>35–45%</strong> de consequências clínicas; 2 últimos: <strong>0–25%</strong>.</li>
+      <li><strong>10%</strong> dos infectados congênitos são sintomáticos ao nascer; dos <strong>90%</strong> assintomáticos, <strong>10–15%</strong> desenvolvem sequelas tardias (surdez é a principal).</li>
+      <li><strong>Não se restringe o aleitamento materno</strong>: o benefício supera o risco.</li>
+    </ul>
+    <h3>Transplante</h3>
+    <ul>
+      <li>Risco por órgão: <strong>pulmão e coração-pulmão &gt; fígado &gt; pâncreas &gt; rim</strong>.</li>
+      <li>Sorologia: <strong>D+/R− = pior cenário</strong> (50–70% de doença). Se o <strong>receptor é positivo</strong>, independente do doador, cai para <strong>10–20%</strong>.</li>
+      <li>No transplantado, <strong>infecção primária adquirida pelo transplante é mais grave</strong> que reativação ou reinfecção.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="block">
+    <div class="block-head"><h2>Manifestações clínicas</h2><span class="tagline">Só o essencial</span></div>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Hospedeiro</th><th>Quadro</th></tr>
+      <tr><td>Imunocompetente</td><td>Assintomático na maioria (vírus destruído por <strong>T citotóxicas específicas</strong>). Eventual síndrome <strong>mononucleose-like</strong>: febre &gt;10 dias, mialgia, adenopatia, esplenomegalia</td></tr>
+      <tr><td>Congênito</td><td><strong>Doença de inclusão citomegálica</strong>: CIUR, prematuridade, icterícia colestática, hepatoesplenomegalia, petéquias/púrpura, plaquetopenia, pneumonite intersticial, <strong>microcefalia, calcificações intracranianas</strong>, convulsões, coriorretinite, déficit visual e auditivo. Até <strong>20%</strong> de óbito nos filhos de mãe com primoinfecção</td></tr>
+      <tr><td>Órgão sólido</td><td>Febre + leucopenia, pneumonite, esofagite/gastrite, enterocolite, hepatite, retinite, nefrite, miocardite</td></tr>
+      <tr><td>Medula óssea</td><td><strong>Pneumonite</strong> (alta mortalidade), enterocolite, esofagite; retinite é menos frequente</td></tr>
+      <tr><td>HIV/AIDS</td><td><strong>Retinite = 85%</strong> das manifestações; enterocolite, esofagite, pneumonite, hepatite</td></tr>
+    </table>
+    </div>
+    <p>Marcadores sorológicos na infecção: aparecimento de <strong>IgM</strong> e, mais tarde, aumento de cerca de <strong>400% no nível de IgG</strong>.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="block">
+    <div class="block-head"><h2>Diagnóstico laboratorial</h2><span class="tagline">O bloco mais cobrado</span></div>
+    <h3>Histopatologia</h3>
+    <p>A marca é a <strong>célula citomegálica</strong>: célula aumentada, núcleo excêntrico com halo claro e <strong>corpúsculo de inclusão intranuclear basofílico central em "olho de coruja"</strong> (<em>owl's eye</em>) — a <strong>inclusão citomegálica</strong>. Corada por <strong>Papanicolaou ou hematoxilina-eosina</strong>. Achável em qualquer tecido e no sedimento urinário; é <strong>altamente específica</strong> para envolvimento do órgão.</p>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Método</th><th>O que detecta</th><th>Detalhe de prova</th></tr>
+      <tr><td>Isolamento em cultura</td><td>Vírus vivo em <strong>fibroblastos de pulmão humano</strong> + efeito citopático</td><td><strong>Padrão-ouro</strong>, mas lento (dias–semanas) e menos sensível que os modernos. Urina com títulos altos: positiva em 3–5 dias</td></tr>
+      <tr><td>Shell vial</td><td>Antígenos <strong>precoces imediatos</strong> com anticorpos monoclonais, após centrifugação em baixa velocidade</td><td>Resultado em <strong>24–48 h</strong>, mas <strong>não é mais sensível</strong> que o isolamento tradicional</td></tr>
+      <tr><td>Sorologia (ELISA)</td><td><strong>IgM</strong> = infecção recente; soroconversão</td><td>Técnica <strong>mais usada para detectar anticorpos</strong>; IgM pode demorar 2–3 semanas para positivar</td></tr>
+      <tr><td>Avidez de IgG</td><td>Maturidade do anticorpo</td><td><strong>Baixa avidez = infecção recente</strong> (até ~3 meses); <strong>alta avidez = infecção antiga</strong> (afasta quadro agudo)</td></tr>
+      <tr><td>Antigenemia</td><td>Proteína <strong>pp65</strong> em leucócitos</td><td>Infecção ativa; muito usada no seguimento de transplantados</td></tr>
+      <tr><td>NASBA</td><td><strong>RNAm de pp67</strong> (gene UL65, fase tardia)</td><td>Indica transcrição/replicação ativa</td></tr>
+      <tr><td>PCR / qPCR / captura híbrida</td><td><strong>DNA viral</strong>, qualitativo e quantitativo</td><td>Mais sensível; <strong>carga viral</strong> é o que mais importa no imunocomprometido</td></tr>
+    </table>
+    </div>
+
+    <h3>Congênita × perinatal — a regra das semanas</h3>
+    <p>Isola-se o vírus de biópsia ou fluido corporal, <strong>principalmente urina</strong>:</p>
+    <ul>
+      <li>Isolamento possível <strong>antes de 4 semanas</strong> de vida ⇒ <strong>congênita</strong>.</li>
+      <li>Isolamento só possível <strong>de 4 a 8 semanas</strong> após o nascimento ⇒ <strong>perinatal</strong>.</li>
+    </ul>
+
+    <h3>Sorologia no recém-nascido</h3>
+    <div class="callout">
+      <span class="lbl">Questão certa na prova</span>
+      <p><strong>IgG não serve</strong> para diagnosticar infecção congênita, porque a <strong>IgG materna atravessa a placenta</strong> — não dá para saber se é do bebê ou da mãe. Já a <strong>IgM não atravessa</strong>: sua detecção no RN indica infecção congênita. Aumento ou persistência dos títulos de IgG nos meses seguintes sugere infecção congênita.</p>
+    </div>
+    <div class="callout trap">
+      <span class="lbl">Pegadinha</span>
+      <p>Só <strong>30–89%</strong> dos infectados intraútero têm IgM ao nascimento ⇒ IgM negativa <strong>não exclui</strong> congênita. Por isso a sorologia isolada "não permite afastar ou confirmar na ausência de detecção viral".</p>
+    </div>
+
+    <h3>Fluxograma na gestante (Figura 13.24)</h3>
+    <ul>
+      <li><strong>Soroconversão</strong> em quem era soronegativa → confirma HHV-5 direto.</li>
+      <li><strong>IgM+</strong> → parte para <strong>detecção no sangue</strong> (métodos diretos).</li>
+      <li><strong>IgM−</strong> → avidez de IgG: <strong>IgG−</strong> = suscetível, não é HHV-5; <strong>alta</strong> = infecção tardia, não é HHV-5; <strong>baixa</strong> = recente; <strong>média</strong> → teste de neutralização (Ac− afasta; Ac+ vai para detecção no sangue).</li>
+      <li><strong>Confirmação definitiva em qualquer fase</strong>: antigenemia+, viremia+, RNAm+ ou DNA+.</li>
+    </ul>
+
+    <h3>No imunodeprimido</h3>
+    <p>Quase todo soropositivo prévio terá, em algum momento, evidência de <strong>infecção ativa sem doença</strong>. Logo, para atribuir uma manifestação clínica ao CMV é preciso <span class="hl">demonstrar direta ou indiretamente a presença do vírus no local afetado</span> — anticorpo nenhum resolve isso. As técnicas centrais são as de <strong>quantificação de carga viral</strong>: quanto maior, maior a chance de doença.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="block">
+    <div class="block-head"><h2>Diferencial, epidemiologia, prevenção</h2><span class="tagline">Fechamento</span></div>
+    <h3>Diagnóstico diferencial</h3>
+    <ul>
+      <li>Quadro mononucleose-like: <strong>HHV-4 (EBV), HIV, hepatites A/B/C, <em>Toxoplasma gondii</em></strong>.</li>
+      <li>Infecção congênita: acrônimo <strong>TORCH</strong> — Toxoplasmose, (Outros), Rubéola, <strong>C</strong>itomegalovírus, <strong>H</strong>erpes (HHV-1 e 2) e HIV.</li>
+    </ul>
+    <h3>Epidemiologia</h3>
+    <ul>
+      <li>Distribuição <strong>mundial</strong>, <strong>inversamente proporcional ao nível socioeconômico</strong> e diretamente proporcional à idade (higiene, moradia, hábitos).</li>
+      <li><strong>Endêmico: &gt;90% da população adulta infectada</strong>. Picos no período perinatal e na maturidade sexual.</li>
+      <li>Causa <strong>mais comum de infecção congênita</strong> no humano e a infecção mais comum em órgãos transplantados.</li>
+    </ul>
+    <h3>Prevenção</h3>
+    <ul>
+      <li><strong>Não existe vacina licenciada</strong> (em pesquisa: vírus atenuado e proteína recombinante).</li>
+      <li>Preservativo; testes pré-natais; <strong>higiene das mãos</strong> (medida-chave para gestantes); não amamentar em vigência de infecção materna aguda; EPI ao manipular urina e secreções de orofaringe.</li>
+      <li>Transfusão/transplante: <strong>doadores soronegativos</strong>, leucorredução, profilaxia antiviral em transplantados.</li>
+    </ul>
+    <div class="callout">
+      <span class="lbl">Frase de fechamento</span>
+      <p>Se a alternativa falar em "vacina disponível", "sorotipos", "replicação no citoplasma", "IgG diagnostica congênita" ou "patogênese depende do status imune" — está errada. São as cinco negativas que o material derruba explicitamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIMULADO ================= -->
+<section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+  <div id="setup" class="setup">
+    <h2>Montar o simulado</h2>
+    <p class="sub">Escolha o conjunto. O feedback aparece a cada questão, com o comentário e a fonte no conteúdo teórico.</p>
+    <div class="modes" id="modes">
+      <button class="mode" data-mode="old" aria-pressed="true">
+        <span class="n">10</span><span><span class="t">Teste 2 anterior</span><span class="d">As questões originais com o gabarito oficial</span></span>
+      </button>
+      <button class="mode" data-mode="new" aria-pressed="false">
+        <span class="n">25</span><span><span class="t">Inéditas</span><span class="d">Mesmo padrão e mesmo nível, cobrindo o conteúdo inteiro</span></span>
+      </button>
+      <button class="mode" data-mode="all" aria-pressed="false">
+        <span class="n">35</span><span><span class="t">Prova completa</span><span class="d">Tudo junto — o simulado mais próximo do teste real</span></span>
+      </button>
+    </div>
+    <label class="check"><input type="checkbox" id="shuffle" checked> Embaralhar questões e alternativas</label>
+    <button class="primary" id="start">Começar</button>
+  </div>
+
+  <div id="runner" hidden>
+    <div class="qbar">
+      <span class="counter" id="counter">01 / 10</span>
+      <div class="cells" id="cells"></div>
+    </div>
+    <div class="qcard">
+      <div class="qsrc" id="qsrc"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="exp" id="exp" hidden><span class="lbl">Comentário</span><p id="exptext"></p></div>
+      <div class="qfoot" id="qfoot" hidden><button class="primary" id="next">Próxima</button></div>
+    </div>
+  </div>
+
+  <div id="result" hidden class="setup">
+    <div class="score">
+      <div class="big" id="scoreBig">0/10</div>
+      <div class="lbl" id="scorePct">0% de acerto</div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+    <div class="review" id="review"></div>
+    <div class="actions">
+      <button class="ghost" id="redoWrong">Refazer só os erros</button>
+      <button class="primary" id="restart">Novo simulado</button>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fontes: conteúdo teórico de Citomegalovirose (Imuno-Parasitologia, UniSM 2026); Santos, Romanos &amp; Wigg, <em>Virologia Humana</em>, 4ª ed., 2021; Junqueira et al., NewsLab 86, 2008; Matos et al., Rev. Saúde.Com 2011.</p>
+    <p>Material de estudo. Confira sempre o conteúdo original antes da prova.</p>
+  </div>
+</footer>
+
+<script>
+const QUESTIONS = [
+  /* ---------- TESTE 2 ANTERIOR ---------- */
+  {src:"Teste 2 · Q1", tag:"old", q:"A biossíntese de citomegalovírus ocorre no:",
+   o:["Mitocôndria","Núcleo celular","Complexo de Golgi","Retículo endoplasmático celular"], a:1,
+   e:"O nucleocapsídeo interage com os poros nucleares e libera o genoma dentro do núcleo, onde ocorrem transcrição, replicação do DNA e encapsidação. Golgi/ERGIC entram só depois, na aquisição do envelope definitivo."},
+  {src:"Teste 2 · Q2", tag:"old", q:"Citomegalovírus codifica glicoproteínas que regulam negativamente a expressão de algumas moléculas da célula do hospedeiro que participam na ativação do sistema imune, além de expressar uma outra proteína importante, que age como:",
+   o:["Receptor para a cadeia leve do anticorpo","Receptor para a cadeia pesada e leve do anticorpo","Receptor para a fração Fab do anticorpo","Receptor para a fração Fc do anticorpo"], a:3,
+   e:"O vírus expressa uma proteína com função de receptor para a fração Fc das imunoglobulinas, sequestrando o anticorpo pela cauda e bloqueando suas funções efetoras. A porção Fab é a de reconhecimento do antígeno, não o alvo desse mecanismo."},
+  {src:"Teste 2 · Q3", tag:"old", q:"A observação de alterações citopatológicas associadas ao citomegalovírus humano foi descrita quase 100 anos antes do estabelecimento das culturas de células para isolamento viral. Essa alteração citopatológica causada por esse vírus é chamada de:",
+   o:["Inclusão citomegálica","Exclusão microcitológica","Inclusão microcitológica","Exclusão citomegálica"], a:0,
+   e:"A célula citomegálica é aumentada e contém um corpúsculo de inclusão intranuclear basofílico central em 'olho de coruja' — a inclusão citomegálica. Já era descrita em 1904, muito antes do isolamento do vírus por Weller (1957)."},
+  {src:"Teste 2 · Q4", tag:"old", q:"Em pacientes imunodeprimidos, para atribuir ao citomegalovírus uma manifestação clínica, é preciso demonstrar:",
+   o:["a presença de anticorpos IgA específico","a presença de anticorpos IgM específico","a presença do vírus no local afetado","a presença de anticorpos IgG específico"], a:2,
+   e:"Quase todo imunodeprimido previamente soropositivo apresenta, em algum momento, infecção ativa sem doença clínica. Por isso a sorologia não fecha nada: é preciso demonstrar direta ou indiretamente o vírus no órgão acometido."},
+  {src:"Teste 2 · Q5", tag:"old", q:"Durante a infecção primária de citomegalovírus há replicação no epitélio da porta de entrada, seguida de infecção de sangue e diversos tecidos. Essa patogênese ocorre:",
+   o:["somente se o hospedeiro tiver o sistema imunológico debilitado","somente se o hospedeiro tiver uma doença prévia bacteriana","independente do status imunológico do hospedeiro ou da presença de doenças","dependente do status imunológico do hospedeiro ou da presença de doenças"], a:2,
+   e:"A disseminação inicial (epitélio → leucócitos → tecidos) acontece em qualquer hospedeiro. O status imune determina se haverá doença, não se haverá disseminação."},
+  {src:"Teste 2 · Q6", tag:"old", q:"A maior fonte de infecção de citomegalovírus em mulheres grávidas é o contato com:",
+   o:["Fômites contaminados","Humanos em estado latente excretando o vírus","Crianças no período que estão excretando o vírus","Mulheres grávidas no período que estão excretando o vírus"], a:2,
+   e:"Crianças pequenas excretam o vírus na urina e na saliva por meses ou anos. É a principal exposição da gestante — e o motivo de a higiene das mãos ser a medida preventiva mais enfatizada. Quem está em latência, por definição, não excreta."},
+  {src:"Teste 2 · Q7", tag:"old", q:"O citomegalovírus é o único herpesvírus que exibe transmissão natural transplacentária, que ocorre menos frequentemente durante a infecção recorrente do que durante a infecção primária. O que contribui para esse fenômeno?",
+   o:["Mudança antigênica viral","Presença da imunidade inata","Presença da imunidade adaptativa","Mudança de sorotipo viral"], a:2,
+   e:"Na recorrência, a mãe já tem resposta adaptativa (anticorpos e células T de memória). Ela não impede a transmissão, mas a reduz — cai de 40–50% na primária para cerca de 1%. O CMV não tem sorotipos, o que elimina as opções de variação antigênica."},
+  {src:"Teste 2 · Q8", tag:"old", q:"Para diferenciação diagnóstica de citomegalovirose congênita ou perinatal, faz-se um isolamento do vírus de um tecido de biópsia ou fluido corporal, principalmente urina. Assinale a resposta correta:",
+   o:["Se esse isolamento puder ser feito em mais de oito semanas após o nascimento é uma infecção congênita","Se esse isolamento puder ser feito antes de quatro a oito semanas após o nascimento é uma infecção perinatal","Se esse isolamento puder ser feito em quatro a oito semanas após o nascimento é uma infecção perinatal","Se esse isolamento puder ser feito em quatro a oito semanas após o nascimento é uma infecção congênita"], a:2,
+   e:"Vírus detectável logo ao nascimento (antes de 4 semanas) = adquirido intraútero, congênita. Se só aparece entre a 4ª e a 8ª semana, o tempo é compatível com aquisição peri/pós-parto somada à incubação: perinatal."},
+  {src:"Teste 2 · Q9", tag:"old", q:"Quando há um teste de ELISA positivo para IgG específica para citomegalovírus de amostra clínica de um recém-nascido, esse resultado significa:",
+   o:["que pode ser diagnosticada infecção congênita porque a IgG materna não passa pela placenta","que não pode ser diagnosticada infecção congênita porque a IgG materna não passa pela placenta","que pode ser diagnosticada infecção congênita porque a IgG materna passa pela placenta","que não pode ser diagnosticada infecção congênita porque a IgG materna passa pela placenta"], a:3,
+   e:"A IgG atravessa a placenta passivamente. A IgG do recém-nascido pode ser simplesmente a da mãe, então não diagnostica nada. Quem tem valor é a IgM, que não atravessa — embora esteja presente em apenas 30–89% dos infectados intraútero."},
+  {src:"Teste 2 · Q10", tag:"old", q:"Uma das técnicas mais utilizadas para a detecção de anticorpos específicos para Citomegalovírus é a técnica de:",
+   o:["PCR","RT-PCR","técnica de Shell-vial","ELISA"], a:3,
+   e:"Atenção ao alvo: a pergunta é sobre ANTICORPOS. PCR e RT-PCR detectam ácido nucleico viral; shell vial detecta antígenos precoces em cultura. Só o ELISA (imunoensaio enzimático) mede IgM e IgG."},
+
+  /* ---------- INÉDITAS ---------- */
+  {src:"Inédita · Agente", tag:"new", q:"Sobre o material genético e a estrutura do citomegalovírus humano, é correto afirmar que:",
+   o:["Possui RNA de fita simples segmentado e capsídeo helicoidal","Possui DNA de fita dupla não segmentado, capsídeo icosaédrico e envelope","Possui DNA de fita simples circular e não é envelopado","Possui RNA de fita dupla e capsídeo icosaédrico sem envelope"], a:1,
+   e:"O HHV-5 tem DNA de fita dupla, não segmentado, associado a proteínas, capsídeo icosaédrico e envelope. É, aliás, o herpesvírus humano com maior conteúdo genético."},
+  {src:"Inédita · Agente", tag:"new", q:"A afirmação de que o citomegalovírus é facilmente inativado por fatores físico-químicos se explica principalmente por:",
+   o:["Ser um vírus envelopado","Ter genoma de RNA instável","Não possuir tegumento","Replicar-se exclusivamente no citoplasma"], a:0,
+   e:"O envelope é uma bicamada lipídica derivada de membranas celulares — detergentes, sabões e álcool a desestruturam. Vida média a 37 °C: apenas 45 minutos."},
+  {src:"Inédita · Agente", tag:"new", q:"Quanto à variabilidade antigênica do citomegalovírus, é correto dizer que:",
+   o:["Existem quatro sorotipos bem definidos, correspondentes às variantes de gB","Existem dois sorotipos, um congênito e um adquirido","Há apenas um tipo viral, com variações genômicas insuficientes para definir sorotipos","O vírus sofre rearranjo genômico anual, como o influenza"], a:2,
+   e:"Há um único tipo de citomegalovírus. Existem cepas distintas (variantes genômicas de gB, por exemplo), o que permite reinfecção por outra cepa, mas isso não configura sorotipos."},
+  {src:"Inédita · Agente", tag:"new", q:"O único reservatório para a transmissão do citomegalovírus humano é:",
+   o:["Roedores sinantrópicos","O próprio ser humano","Água e alimentos contaminados","Primatas não humanos"], a:1,
+   e:"É uma infecção estritamente humana: a fonte é sempre outra pessoa excretando o vírus em fluidos corporais. Não há reservatório animal nem ambiental."},
+  {src:"Inédita · Ciclo", tag:"new", q:"O ciclo replicatório do citomegalovírus dura aproximadamente 24 horas. A produção da DNA polimerase viral corresponde a qual fase?",
+   o:["1ª fase, junto com as proteínas regulatórias","2ª fase, após as proteínas regulatórias","3ª fase, junto com as proteínas estruturais","Ocorre antes da entrada do genoma no núcleo"], a:1,
+   e:"Sequência: 1ª fase (4 h) proteínas regulatórias → 2ª fase (8 h) DNA polimerase viral → 3ª fase (12 h) proteínas estruturais e montagem dos vírions."},
+  {src:"Inédita · Ciclo", tag:"new", q:"Após a encapsidação do DNA no núcleo, o nucleocapsídeo do citomegalovírus:",
+   o:["É liberado diretamente por lise celular, sem envelope","Brota pela membrana nuclear interna, adquire envelope transitório e depois o definitivo em vesículas, saindo por exocitose","Permanece no núcleo até a morte celular, sem produzir vírions","Adquire seu envelope definitivo já na membrana nuclear interna e sai por fusão"], a:1,
+   e:"Há um envelope transitório na saída do núcleo, perdido na fusão com a membrana nuclear externa. O envelope definitivo é adquirido em vesículas (ERGIC/endossomais) e o vírion sai por exocitose."},
+  {src:"Inédita · Ciclo", tag:"new", q:"O fato de a replicação do citomegalovírus ser inteiramente intracelular, com disseminação predominantemente célula a célula, tem como principal consequência imunológica:",
+   o:["A impossibilidade de ação dos anticorpos neutralizantes","A ausência total de resposta de células T citotóxicas","A incapacidade de estabelecer latência","A eliminação rápida do vírus pelo complemento"], a:0,
+   e:"Poucos vírions ficam livres no meio extracelular, então o anticorpo neutralizante encontra pouco alvo. O controle depende das células T citotóxicas específicas — que continuam funcionando."},
+  {src:"Inédita · Patogênese", tag:"new", q:"Durante a disseminação do citomegalovírus após a infecção primária, o principal tipo celular envolvido no transporte do vírus pelo sangue é:",
+   o:["O eosinófilo","O monócito","O eritrócito","A plaqueta"], a:1,
+   e:"Depois da replicação no epitélio da porta de entrada, o vírus infecta leucócitos do sangue periférico, e os monócitos são considerados o principal tipo celular na disseminação do HHV-5."},
+  {src:"Inédita · Patogênese", tag:"new", q:"O estado de latência do citomegalovírus se estabelece principalmente em:",
+   o:["Linfócitos B CD19+ dos linfonodos","Células CD14+ do sangue periférico e células CD34+ da medula óssea","Neutrófilos maduros circulantes","Células caliciformes do epitélio respiratório"], a:1,
+   e:"Latência na linhagem mielóide: monócitos/macrófagos CD14+ e progenitoras hematopoéticas CD34+ da medula óssea, além de fibroblastos, endotélio e tecido nervoso."},
+  {src:"Inédita · Patogênese", tag:"new", q:"A latência do citomegalovírus é caracterizada laboratorialmente por:",
+   o:["Alta carga viral no sangue com sintomas leves","Ausência ou baixos níveis de replicação viral detectável, com manutenção do genoma viral","Eliminação completa do genoma viral das células infectadas","Replicação contínua restrita apenas ao fígado"], a:1,
+   e:"Latência = genoma mantido na célula com expressão gênica restrita e replicação ausente ou mínima. É justamente essa restrição de genes expressos que minimiza a exposição ao sistema imune."},
+  {src:"Inédita · Patogênese", tag:"new", q:"Entre os mecanismos de escape imune do citomegalovírus, NÃO se inclui:",
+   o:["Regulação negativa da expressão de MHC de classes I e II","Interferência na ativação de células NK","Indução de apoptose acelerada nas células infectadas","Redução da ativação das vias que levam à produção de interferon"], a:2,
+   e:"O vírus faz o oposto: INIBE a apoptose, mantendo viva a célula onde se replica. Os demais mecanismos citados estão todos descritos no conteúdo teórico."},
+  {src:"Inédita · Patogênese", tag:"new", q:"A persistência da infecção ativa em hospedeiros imunocompetentes, com excreção esporádica de vírus por meses em adultos e anos em crianças, ocorre sobretudo por replicação em células epiteliais de:",
+   o:["Glândulas salivares e rins","Pele e anexos cutâneos","Medula óssea e baço","Endotélio dos grandes vasos"], a:0,
+   e:"São tecidos de vigilância imunológica menos intensa — nas glândulas salivares, por exemplo, as células não expressam MHC-I suficiente para que os TCD8+ eliminem o vírus. Daí a excreção prolongada em saliva e urina."},
+  {src:"Inédita · Clínica", tag:"new", q:"O período de incubação da infecção por citomegalovírus, após o qual o antígeno já pode ser detectado, é de:",
+   o:["24 a 48 horas","4 a 12 dias","4 a 12 semanas","6 a 12 meses"], a:2,
+   e:"Quatro a doze semanas. É esse intervalo que sustenta a regra de 4–8 semanas para diferenciar infecção congênita de perinatal."},
+  {src:"Inédita · Clínica", tag:"new", q:"Em pacientes com HIV/AIDS, a manifestação mais comum da doença por citomegalovírus, responsável por cerca de 85% dos casos com sintomas clínicos, é:",
+   o:["A pneumonite intersticial","A retinite","A colite","A encefalite"], a:1,
+   e:"Retinite, com risco de cegueira irreversível. As doenças gastrintestinais (esofagite, colite, gastrite, hepatite) vêm em segundo lugar."},
+  {src:"Inédita · Clínica", tag:"new", q:"Em um adulto imunocompetente, a apresentação sintomática mais característica da infecção por citomegalovírus é:",
+   o:["Quadro semelhante à mononucleose infecciosa","Meningite bacteriana aguda","Exantema vesicular generalizado","Síndrome nefrótica"], a:0,
+   e:"Síndrome mononucleose-like: febre prolongada (frequentemente acima de 10 dias), mialgia, adenopatia e esplenomegalia. Mesmo assim, a maioria dos imunocompetentes permanece assintomática."},
+  {src:"Inédita · Congênita", tag:"new", q:"Quando ocorre infecção primária materna durante a gestação, a probabilidade de infecção do feto é de aproximadamente:",
+   o:["1%","10%","40 a 50%","Praticamente 100%"], a:2,
+   e:"Primária materna infecta o feto em 40–50% das gestações. Já a reativação ou reinfecção em gestante soropositiva leva à infecção fetal em cerca de 1% dos casos."},
+  {src:"Inédita · Congênita", tag:"new", q:"Sobre o momento da infecção materna e suas consequências, é correto afirmar:",
+   o:["Quanto mais precoce a infecção materna, maior o risco de infecção fetal, e quanto mais tardia, mais grave a doença","Quanto mais tardia a infecção materna, maior o risco de infecção fetal, e quanto mais precoce, maior o risco de doença disseminada grave","O risco de infecção e de gravidade é idêntico em todos os trimestres","A infecção materna no terceiro trimestre é a única capaz de infectar o feto"], a:1,
+   e:"São dois eixos opostos: infecção tardia transmite mais; infecção precoce adoece mais. No primeiro trimestre o risco de consequências clínicas é de 35–45%, contra 0–25% nos dois últimos."},
+  {src:"Inédita · Congênita", tag:"new", q:"Das crianças com infecção congênita por citomegalovírus, cerca de 10% são sintomáticas ao nascimento. Em relação às assintomáticas:",
+   o:["Nenhuma desenvolverá qualquer manifestação tardia","10% a 15% desenvolverão sintomas em meses ou anos, sendo a surdez a sequela mais relevante","Todas desenvolverão microcefalia até os 2 anos","Cerca de 80% evoluirão para óbito no primeiro ano"], a:1,
+   e:"10–15% das assintomáticas apresentam manifestações tardias, com destaque para a perda auditiva. É o principal argumento a favor da triagem neonatal."},
+  {src:"Inédita · Congênita", tag:"new", q:"A presença de anticorpos maternos contra o citomegalovírus em uma gestante soropositiva:",
+   o:["Impede completamente a infecção congênita","Não impede a transmissão, mas a reduz, assim como as sequelas","Aumenta o risco de infecção fetal grave","Só tem efeito protetor no terceiro trimestre"], a:1,
+   e:"Anticorpos maternos não conferem proteção absoluta ao feto: reduzem a frequência de transmissão e a gravidade, mas a infecção congênita continua possível por reativação ou reinfecção por outra cepa."},
+  {src:"Inédita · Perinatal", tag:"new", q:"Sobre o aleitamento materno em mãe com citomegalovírus, a conduta recomendada no material é:",
+   o:["Suspender definitivamente a amamentação em toda mãe soropositiva","Não restringir o aleitamento, pois os benefícios superam o risco de aquisição do vírus","Pasteurizar todo o leite de mães soropositivas antes de qualquer mamada","Substituir o leite materno por fórmula nas primeiras 12 semanas"], a:1,
+   e:"O leite materno é, sim, uma via importante de transmissão perinatal, mas não se restringe a amamentação — os benefícios se sobrepõem ao risco. A exceção pontual citada é a infecção materna aguda em vigência."},
+  {src:"Inédita · Iatrogênica", tag:"new", q:"Em transplante de órgãos sólidos, a combinação sorológica de maior risco para doença por citomegalovírus e o órgão com maior frequência de infecção são, respectivamente:",
+   o:["Doador negativo / receptor positivo; e rim","Doador positivo / receptor negativo; e pulmão ou coração-pulmão","Doador negativo / receptor negativo; e fígado","Doador positivo / receptor positivo; e pâncreas"], a:1,
+   e:"D+/R− é o pior cenário porque o receptor faz infecção primária já imunossuprimido. Se o receptor é positivo, independentemente do doador, o risco cai para 10–20%. Por órgão: pulmão e coração-pulmão > fígado > pâncreas > rim."},
+  {src:"Inédita · Iatrogênica", tag:"new", q:"A medida mais direta para evitar a transmissão do citomegalovírus por transfusão sanguínea é:",
+   o:["Aquecer o hemocomponente a 37 °C antes da infusão","Utilizar doadores soronegativos (ou hemocomponentes leucorreduzidos)","Administrar imunoglobulina padrão junto à transfusão","Transfundir apenas plasma fresco congelado"], a:1,
+   e:"O vírus viaja dentro dos leucócitos. Por isso: doador soronegativo e/ou leucorredução. No Brasil, isso é exigido para transplantados com doador soronegativo e recém-nascidos abaixo de 1.200 g de mães soronegativas."},
+  {src:"Inédita · Diagnóstico", tag:"new", q:"O método considerado padrão-ouro para a detecção do HHV-5 é:",
+   o:["A inoculação do material clínico em cultura de fibroblastos de pulmão humano com observação do efeito citopático","A pesquisa de IgM por ELISA","A técnica de shell vial","A captura híbrida"], a:0,
+   e:"É o padrão-ouro clássico, mas laborioso, lento e menos sensível que os métodos moleculares atuais. O shell vial encurta o tempo para 24–48 h, porém não é mais sensível que o isolamento tradicional."},
+  {src:"Inédita · Diagnóstico", tag:"new", q:"A técnica de antigenemia para citomegalovírus baseia-se na detecção de:",
+   o:["RNA mensageiro de pp67 por NASBA","DNA viral por PCR em tempo real","A proteína pp65 em leucócitos","Anticorpos IgG de baixa avidez"], a:2,
+   e:"pp65 é uma fosfoproteína do tegumento, expressa logo após a infecção ativa e detectada em leucócitos por imunofluorescência/imunocitoquímica. É muito usada no seguimento pós-transplante."},
+  {src:"Inédita · Diagnóstico", tag:"new", q:"Em uma gestante com IgM negativa, o teste de avidez de IgG revela alta avidez. A interpretação correta é:",
+   o:["Infecção primária muito recente, com alto risco fetal","Infecção antiga (tardia), afastando quadro agudo por HHV-5","Ausência total de contato prévio com o vírus","Resultado indeterminado, que exige repetição em 48 horas"], a:1,
+   e:"A avidez aumenta com o amadurecimento da resposta: baixa avidez sugere infecção nos últimos meses; alta avidez indica infecção antiga. Com IgG negativa, a paciente seria suscetível — outra situação."},
+  {src:"Inédita · Diagnóstico", tag:"new", q:"No acompanhamento de pacientes imunocomprometidos, a informação laboratorial mais relevante para prever o desenvolvimento de doença por citomegalovírus é:",
+   o:["O título de IgG anti-CMV","A quantificação da carga viral no sangue","A presença isolada de IgA específica","O tempo de soroconversão materna"], a:1,
+   e:"Quanto maior a carga viral no sangue total, maior a chance de doença. Daí o uso de antigenemia pp65, PCR quantitativa e em tempo real, NASBA para RNAm de pp67 e captura híbrida."},
+  {src:"Inédita · Diagnóstico", tag:"new", q:"As inclusões intranucleares em 'olho de coruja' são facilmente evidenciadas pelas colorações de:",
+   o:["Ziehl-Neelsen ou Gram","Papanicolaou ou hematoxilina-eosina","Giemsa ou tinta da China","Prata metenamina ou PAS exclusivamente"], a:1,
+   e:"Papanicolaou e HE. Essas células citomegálicas podem ser encontradas em qualquer tecido do corpo e também no sedimento urinário."},
+  {src:"Inédita · Diferencial", tag:"new", q:"A infecção congênita por citomegalovírus deve ser diferenciada das demais infecções agrupadas no acrônimo TORCH, que inclui:",
+   o:["Toxoplasmose, rubéola, citomegalovírus, herpes simples e HIV","Tuberculose, oncocercose, raiva, cólera e hanseníase","Toxocaríase, rotavírus, coqueluche, hepatite e HPV","Toxoplasmose, ancilostomíase, rubéola, cisticercose e hepatite B"], a:0,
+   e:"TORCH: Toxoplasmose, Outros, Rubéola, Citomegalovírus, Herpesvírus humanos 1 e 2 — e o HIV. Já o quadro mononucleose-like no imunocompetente entra em diferencial com HHV-4 (EBV), HIV, hepatites A/B/C e Toxoplasma gondii."},
+  {src:"Inédita · Epidemiologia", tag:"new", q:"Sobre a epidemiologia da citomegalovirose, é correto afirmar que a prevalência é:",
+   o:["Diretamente proporcional ao status socioeconômico da população","Inversamente proporcional ao status socioeconômico, com caráter endêmico e mais de 90% dos adultos infectados","Restrita a países de clima tropical","Menor que 10% na população adulta em qualquer região"], a:1,
+   e:"A transmissão depende de higiene, moradia e hábitos, então piores condições socioeconômicas significam mais infecção. O vírus é endêmico, com mais de 90% dos adultos infectados, e picos no período perinatal e na maturidade sexual."},
+  {src:"Inédita · Prevenção", tag:"new", q:"Em relação à prevenção da citomegalovirose, é correto afirmar que:",
+   o:["Existe vacina de vírus atenuado licenciada e incluída no calendário nacional","Não há vacina licenciada disponível; existem estudos com vírus atenuado e proteína recombinante","A vacina só é indicada para gestantes soronegativas no primeiro trimestre","A imunoglobulina hiperimune substituiu a vacina em todos os países"], a:1,
+   e:"Ainda não há vacina licenciada. As medidas disponíveis são higiene das mãos, preservativo, testes pré-natais, seleção de doadores soronegativos, profilaxia antiviral em transplantados e uso de EPI ao manipular urina e secreções de orofaringe."},
+  {src:"Inédita · Prevenção", tag:"new", q:"Considerando que a exposição à urina e à saliva de crianças pequenas é a principal fonte de infecção em gestantes, a medida preventiva mais custo-efetiva enfatizada é:",
+   o:["A triagem sorológica universal de todas as mulheres em idade fértil","A lavagem das mãos e demais cuidados de higiene pessoal","O afastamento obrigatório de gestantes do convívio com os próprios filhos","O uso profilático de antivirais durante toda a gestação"], a:1,
+   e:"Programas de rastreamento sorológico amplo não são práticos nem custo-efetivos. A higiene das mãos é simples, barata e reduz de forma consistente a aquisição de CMV nesse contexto."},
+  {src:"Inédita · Integração", tag:"new", q:"Recém-nascido com microcefalia, calcificações intracranianas, hepatoesplenomegalia, petéquias e plaquetopenia, cuja mãe teve infecção primária no primeiro trimestre. O conjunto de achados corresponde a:",
+   o:["Doença de inclusão citomegálica","Síndrome mononucleose-like neonatal","Doença hemolítica perinatal por incompatibilidade Rh","Sepse neonatal precoce por estreptococo do grupo B"], a:0,
+   e:"É a apresentação clássica da citomegalovirose congênita sintomática, historicamente chamada de doença de inclusão citomegálica — descrita desde 1932 e nomeada por Wyatt em 1950."},
+  {src:"Inédita · Integração", tag:"new", q:"Um receptor de transplante renal, previamente soropositivo, apresenta PCR detectando DNA de citomegalovírus no sangue, sem sintomas. A leitura correta é:",
+   o:["Trata-se necessariamente de doença por citomegalovírus, exigindo tratamento imediato","Trata-se de infecção ativa (replicação), que não equivale a doença clinicamente manifesta","O resultado é obrigatoriamente falso-positivo, pois o paciente é soropositivo","Indica infecção primária adquirida pelo enxerto"], a:1,
+   e:"Infecção ativa e doença são coisas distintas: quase todo imunodeprimido soropositivo apresenta replicação em algum momento sem doença. Para atribuir uma manifestação clínica ao vírus, é preciso demonstrá-lo no local afetado."},
+  {src:"Inédita · Integração", tag:"new", q:"Assinale a alternativa que descreve corretamente uma característica exclusiva do citomegalovírus entre os herpesvírus humanos:",
+   o:["É o único capaz de estabelecer latência","É o único com passagem natural transplacentária","É o único a possuir envelope lipídico","É o único a apresentar DNA como material genético"], a:1,
+   e:"Latência, envelope e genoma de DNA são comuns a toda a família Herpesviridae. A exclusividade do CMV é a transmissão natural transplacentária — o que faz dele a causa mais comum de infecção congênita no humano."}
+];
+
+/* ---------- estado ---------- */
+let pool=[], idx=0, answers=[], answered=false, lastWrong=[];
+const $=id=>document.getElementById(id);
+
+/* abas */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>{
+      const on = x===t;
+      x.setAttribute("aria-selected",on);
+      document.getElementById(x.getAttribute("aria-controls")).hidden=!on;
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+
+/* modo */
+let mode="old";
+document.querySelectorAll(".mode").forEach(b=>{
+  b.addEventListener("click",()=>{
+    mode=b.dataset.mode;
+    document.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  });
+});
+
+function shuffle(a){const c=a.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}
+
+function build(list){
+  const doShuffle=$("shuffle").checked;
+  return (doShuffle?shuffle(list):list).map(q=>{
+    if(!doShuffle) return {...q, opts:q.o.map((t,i)=>({t,ok:i===q.a}))};
+    return {...q, opts:shuffle(q.o.map((t,i)=>({t,ok:i===q.a})))};
+  });
+}
+
+function start(list){
+  pool=list; idx=0; answers=new Array(pool.length).fill(null);
+  $("setup").hidden=true; $("result").hidden=true; $("runner").hidden=false;
+  renderCells(); render();
+}
+
+function renderCells(){
+  $("cells").innerHTML = pool.map((_,i)=>{
+    let c="cell";
+    if(answers[i]===true)c+=" ok"; else if(answers[i]===false)c+=" no";
+    if(i===idx)c+=" now";
+    return `<span class="${c}"></span>`;
+  }).join("");
+}
+
+function render(){
+  const q=pool[idx]; answered=false;
+  $("counter").textContent=String(idx+1).padStart(2,"0")+" / "+String(pool.length).padStart(2,"0");
+  $("qsrc").innerHTML="<b>"+q.src.split(" · ")[0]+"</b> · "+q.src.split(" · ")[1];
+  $("qtext").textContent=q.q;
+  $("exp").hidden=true; $("qfoot").hidden=true;
+  const keys=["a","b","c","d","e"];
+  $("opts").innerHTML=q.opts.map((o,i)=>
+    `<button class="opt" data-i="${i}"><span class="k">${keys[i]}</span><span>${o.t}</span></button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i)));
+  renderCells();
+}
+
+function pick(i){
+  if(answered) return;
+  answered=true;
+  const q=pool[idx], correct=q.opts[i].ok;
+  answers[idx]=correct;
+  $("opts").querySelectorAll(".opt").forEach((b,j)=>{
+    b.disabled=true;
+    if(q.opts[j].ok) b.classList.add("correct");
+    else if(j===i) b.classList.add("wrong");
+  });
+  if(!correct) lastWrong.push(q);
+  $("exptext").textContent=q.e;
+  $("exp").hidden=false;
+  $("next").textContent = idx===pool.length-1 ? "Ver resultado" : "Próxima";
+  $("qfoot").hidden=false;
+  renderCells();
+  $("next").focus({preventScroll:true});
+}
+
+$("next").addEventListener("click",()=>{
+  if(idx<pool.length-1){idx++;render();window.scrollTo({top:0,behavior:"smooth"});}
+  else finish();
+});
+
+function finish(){
+  const hits=answers.filter(Boolean).length, total=pool.length;
+  const pct=Math.round(hits/total*100);
+  $("runner").hidden=true; $("result").hidden=false;
+  $("scoreBig").textContent=hits+"/"+total;
+  $("scorePct").textContent=pct+"% de acerto";
+  $("verdict").textContent =
+    pct>=90 ? "Conteúdo dominado. Só passe o olho nos comentários abaixo antes da prova." :
+    pct>=70 ? "Boa base. Os erros abaixo são os pontos a revisar hoje." :
+    pct>=50 ? "Metade do caminho. Volte ao resumo, principalmente diagnóstico e transmissão." :
+              "Vale reler o resumo inteiro antes de repetir o simulado.";
+  const wrong=pool.filter((q,i)=>answers[i]===false);
+  $("review").innerHTML = wrong.length
+    ? "<h3>Para revisar ("+wrong.length+")</h3>"+wrong.map(q=>{
+        const cor=q.opts.find(o=>o.ok).t;
+        return `<div class="rev-item"><div class="q">${q.q}</div><div class="a">✓ ${cor}</div><p style="margin:8px 0 0;font-size:14.5px;color:var(--muted)">${q.e}</p></div>`;
+      }).join("")
+    : "<h3>Nenhum erro para revisar.</h3>";
+  $("redoWrong").hidden = wrong.length===0;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("start").addEventListener("click",()=>{
+  lastWrong=[];
+  const list = mode==="old" ? QUESTIONS.filter(q=>q.tag==="old")
+             : mode==="new" ? QUESTIONS.filter(q=>q.tag==="new")
+             : QUESTIONS;
+  start(build(list));
+});
+
+$("restart").addEventListener("click",()=>{
+  $("result").hidden=true; $("setup").hidden=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+$("redoWrong").addEventListener("click",()=>{
+  const wrong=pool.filter((q,i)=>answers[i]===false);
+  if(!wrong.length) return;
+  start(build(wrong.map(w=>QUESTIONS.find(q=>q.q===w.q))));
+});
+</script>
+</body>
+</html>
